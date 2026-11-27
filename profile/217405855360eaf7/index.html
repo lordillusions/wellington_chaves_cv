@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Wellington Chaves — Curriculum Vitae</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #111318;
+    --ink-mid:    #2c2f3a;
+    --ink-light:  #5a6072;
+    --rule:       #d1d5db;
+    --rule-light: #e8eaed;
+    --accent:     #1a3a5c;      /* Navy Blue */
+    --accent2:    #c0392b;      /* Dark Red Accent */
+    --accent-bg:  #f3f6f9;
+    --paper:      #ffffff;
+    --sidebar:    #f8fafc;
+  }
+
+  html { font-size: 9.5pt; }
+
+  body {
+    font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: #e2e8f0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: normal;
+    overflow-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* ─── LANGUAGE TOGGLE VISIBILITY ─── */
+  body [lang="ja"] { display: block; }
+  body [lang="en"] { display: none; }
+  
+  body.lang-en [lang="ja"] { display: none; }
+  body.lang-en [lang="en"] { display: block; }
+  
+  /* Make inline-elements display properly when switched */
+  body span[lang="ja"] { display: inline; }
+  body span[lang="en"] { display: none; }
+  body.lang-en span[lang="ja"] { display: none; }
+  body.lang-en span[lang="en"] { display: inline; }
+
+  /* ─── PAGE SHELL ─── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 40px;
+    background: var(--paper);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform-origin: top center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── HEADER BAND ─── */
+  .header {
+    background: var(--accent);
+    padding: 8mm 10mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8mm;
+    color: white;
+    position: relative;
+  }
+
+  .header-left {
+    flex: 1;
+  }
+
+  .header-label {
+    font-size: 6.5pt;
+    letter-spacing: 2.5px;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .name-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .name-title {
+    font-family: 'Noto Serif JP', 'Cormorant Garamond', serif;
+    font-size: 22pt;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: 1px;
+  }
+
+  .title-desc {
+    font-size: 8.5pt;
+    color: rgba(255,255,255,.8);
+    margin-top: 6px;
+    letter-spacing: 1.2px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 6px;
+    font-weight: 500;
+  }
+
+  .header-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: right;
+  }
+
+  .hc-item {
+    font-size: 7.2pt;
+    color: rgba(255,255,255,.75);
+    letter-spacing: .3px;
+  }
+
+  .hc-label {
+    color: rgba(255,255,255,.4);
+    font-size: 6.5pt;
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ─── LANGUAGE SWITCHER CONTAINER ─── */
+  .lang-switch-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+  }
+
+  .lang-switch {
+    display: flex;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    padding: 4px 12px;
+    font-size: 7.5pt;
+    font-weight: 600;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-switch button:hover {
+    color: white;
+  }
+
+  .lang-switch button.active {
+    background: white;
+    color: var(--accent);
+  }
+
+  /* ─── BODY LAYOUT ─── */
+  .body {
+    display: grid;
+    grid-template-columns: 66mm 1fr;
+    flex: 1;
+  }
+
+  /* ─── LEFT SIDEBAR ─── */
+  .sidebar {
+    background: var(--sidebar);
+    border-right: 1px solid var(--rule-light);
+    padding: 8mm 6mm 10mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+  }
+
+  /* Photo Container */
+  .photo-frame {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2mm;
+  }
+
+  .photo-container {
+    width: 38mm;
+    height: 48mm;
+    border: 2px solid var(--rule);
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Sidebar Sections */
+  .s-sec-title {
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--accent2);
+    border-bottom: 1.5px solid var(--accent2);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  /* Personal Details Grid */
+  .personal-grid {
+    display: grid;
+    grid-template-columns: 18mm 1fr;
+    gap: 4px 0;
+    border: 1px solid var(--rule-light);
+    border-radius: 3px;
+    background: white;
+    overflow: hidden;
+  }
+
+  .pg-label {
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 6.8pt;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-right: 1px solid var(--rule-light);
+    border-bottom: 1px solid var(--rule-light);
+    display: flex;
+    align-items: center;
+  }
+
+  .pg-value {
+    font-size: 7.2pt;
+    padding: 4px 7px;
+    border-bottom: 1px solid var(--rule-light);
+    color: var(--ink-mid);
+    display: flex;
+    align-items: center;
+  }
+
+  .personal-grid div:nth-last-child(1),
+  .personal-grid div:nth-last-child(2) {
+    border-bottom: none;
+  }
+
+  /* Skill Piles */
+  .skill-category { margin-bottom: 4mm; }
+  .skill-category:last-child { margin-bottom: 0; }
+
+  .skill-cat-label {
+    font-size: 6.5pt;
+    color: var(--ink-light);
+    font-weight: 700;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .skill-pill {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid var(--rule-light);
+    border-radius: 3px;
+    font-size: 6.8pt;
+    color: var(--ink-mid);
+    padding: 2px 5.5px;
+    margin: 2px 2px 0 0;
+    line-height: 1.4;
+  }
+
+  .skill-pill.strong {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Certifications */
+  .cert-row {
+    padding: 3.5px 0;
+    border-bottom: 1px solid var(--rule-light);
+    font-size: 7pt;
+    color: var(--ink-mid);
+    line-height: 1.4;
+  }
+
+  .cert-row:last-child { border-bottom: none; }
+
+  .cert-badge {
+    display: inline-block;
+    font-size: 5.8pt;
+    background: var(--accent2);
+    color: #fff;
+    padding: 0 4px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+    font-weight: 600;
+    letter-spacing: .3px;
+  }
+
+  /* Language Meter */
+  .lang-item { margin-bottom: 6px; }
+  .lang-item:last-child { margin-bottom: 0; }
+
+  .lang-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  
+  .lang-level-badge {
+    font-size: 6pt;
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  .lang-bar {
+    height: 4.5px;
+    background: var(--rule-light);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+
+  .lang-desc {
+    font-size: 6.2pt;
+    color: var(--ink-light);
+    margin-top: 1.5px;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    padding: 8mm 10mm 10mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 5.5mm;
+  }
+
+  .m-sec-title {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    border-bottom: 1.8px solid var(--accent);
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+  }
+
+  .m-sec-title::before {
+    content: "";
+    width: 3.5px;
+    height: 11px;
+    background: var(--accent2);
+    display: inline-block;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  /* Profile text */
+  .summary-text {
+    font-size: 7.8pt;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  /* Competencies Grid */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+
+  .comp-item {
+    font-size: 7.5pt;
+    color: var(--ink-mid);
+    padding: 2.5px 0;
+    border-bottom: 1px solid var(--rule-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.45;
+  }
+
+  .comp-item::before {
+    content: "▪";
+    color: var(--accent2);
+    font-size: 7pt;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  /* Professional Experience */
+  .exp-block {
+    padding-bottom: 4mm;
+    border-bottom: 1px dashed var(--rule-light);
+    margin-bottom: 4mm;
+  }
+
+  .exp-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .exp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2px;
+  }
+
+  .exp-company {
+    font-family: 'Noto Serif JP', 'DM Sans', serif;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .exp-period {
+    font-size: 7.2pt;
+    color: var(--ink-light);
+    white-space: nowrap;
+    margin-left: 6px;
+    margin-top: 2px;
+    font-family: 'Cormorant Garamond', 'DM Sans', sans-serif;
+    font-weight: 600;
+  }
+
+  .exp-role-strip {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    margin-bottom: 4px;
+  }
+
+  .exp-role {
+    color: var(--accent2);
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+
+  .exp-dept {
+    color: var(--ink-light);
+    font-size: 7.2pt;
+  }
+
+  .sub-label {
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: .8px;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 2px 6px;
+    margin: 4px 0 2px;
+    border-left: 2px solid var(--accent2);
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .exp-list { padding-left: 10px; }
+
+  .exp-list li {
+    font-size: 7.3pt;
+    color: var(--ink-mid);
+    margin-bottom: 2.5px;
+    line-height: 1.6;
+    list-style: none;
+    position: relative;
+  }
+
+  .exp-list li::before {
+    content: "▸";
+    position: absolute;
+    left: -10px;
+    color: var(--accent2);
+    font-size: 6pt;
+    top: 2px;
+  }
+
+  /* Early Career */
+  .early-box {
+    background: var(--accent-bg);
+    border: 1px solid var(--rule-light);
+    border-left: 3px solid var(--accent);
+    padding: 5px 8px;
+    font-size: 7pt;
+    color: var(--ink-light);
+    line-height: 1.6;
+    margin-top: 1mm;
+  }
+
+  /* Education */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--rule-light);
+    font-size: 7.4pt;
+  }
+
+  .edu-row:last-child { border-bottom: none; }
+
+  .edu-degree { font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .edu-school { color: var(--ink-light); font-size: 7pt; }
+  
+  .edu-year {
+    font-size: 7pt;
+    color: var(--ink-light);
+    white-space: nowrap;
+    margin-left: 6px;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--accent);
+    padding: 3mm 10mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,.45);
+    font-size: 6.5pt;
+    letter-spacing: .5px;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+
+  /* ─── PRINT & ZOOM CONTROLS ─── */
+  .controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--rule);
+    min-width: 160px;
+  }
+  
+  .controls label {
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .controls input {
+    width: 100%;
+    cursor: pointer;
+  }
+  
+  .controls button {
+    padding: 6px;
+    font-size: 8pt;
+    font-weight: 600;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .controls button:hover { opacity: 0.9; }
+
+  .hc-item a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .summary-text { text-align: left; }
+
+  @media screen and (max-width: 640px) {
+    .page { width: 100%; min-height: 0; margin-bottom: 70px; }
+    .header { display: block; padding: 20px; }
+    .header-contact { margin-top: 12px; text-align: left; }
+    .lang-switch-container { justify-content: flex-start; }
+    .lang-switch button { padding: 8px 14px; font-size: 12px; }
+    .body { display: flex; flex-direction: column; }
+    .sidebar { display: contents; }
+    .sidebar > div { padding: 0 20px 22px; }
+    .sidebar > .photo-frame { order: -2; padding: 18px 20px 0; margin: 0; justify-content: flex-start; }
+    .photo-container { width: 86px; height: 109px; }
+    .main { order: -1; padding: 20px; }
+    .summary-text, .exp-list li, .early-box, .edu-row { font-size: 14px; }
+    .exp-company, .m-sec-title { font-size: 16px; }
+    .exp-period, .exp-dept, .edu-school, .edu-year { font-size: 11px; }
+    .exp-meta { flex-wrap: wrap; gap: 2px 12px; }
+    .hc-item { font-size: 12px; }
+    .controls { min-width: 0; padding: 8px; bottom: 12px; right: 12px; }
+    .controls > :not(#btnDownloadPdf) { display: none; }
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html { font-size: 9.5pt; }
+    body { background: #fff; height: auto !important; display: block; }
+    .m-sec-title, .exp-role-strip, .exp-meta { break-after: avoid; }
+    .exp-list li { break-inside: avoid; }
+    p { orphans: 2; widows: 2; }
+    .page { 
+      width: 210mm; 
+      min-height: 297mm;
+      box-shadow: none; 
+      margin: 0 auto; 
+      transform: none !important; 
+    }
+    @page { margin: 0; size: A4; }
+    .controls, .lang-switch-container { display: none !important; }
+  }
+</style>
+</head>
+<body class="lang-ja">
+
+<div class="page">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="header">
+    <div class="header-left">
+      <!-- Japanese Title -->
+      <div lang="ja">
+        <div class="header-label">職務経歴書</div>
+        <div class="name-title">ウェリントン・シャベス</div>
+        <div class="title-desc">エンタープライズアーキテクト ｜ クラウド移行・技術戦略</div>
+      </div>
+      <!-- English Title -->
+      <div lang="en">
+        <div class="header-label">Curriculum Vitae</div>
+        <div class="name-title">Wellington Chaves</div>
+        <div class="title-desc">Enterprise Architect | Cloud Modernization &amp; Technology Strategy</div>
+      </div>
+    </div>
+    
+    <div class="header-contact">
+      <!-- Bilingual Tab Switcher -->
+      <div class="lang-switch-container">
+        <div class="lang-switch">
+          <button type="button" id="btn-ja" aria-pressed="true" class="active" onclick="switchLanguage('ja')">日本語</button>
+          <button type="button" id="btn-en" aria-pressed="false" onclick="switchLanguage('en')">English</button>
+        </div>
+      </div>
+      <div class="hc-item"><span class="hc-label">TEL:</span><a href="tel:+818075124244">+81 80 7512 4244</a></div>
+      <div class="hc-item"><span class="hc-label">EMAIL:</span><a href="mailto:wchaves@gmail.com">wchaves@gmail.com</a></div>
+      <div class="hc-item">
+        <span lang="ja"><span class="hc-label">LOCATION:</span>千葉県（首都圏）</span>
+        <span lang="en"><span class="hc-label">LOCATION:</span>Chiba, Japan</span>
+      </div>
+      <div class="hc-item"><span class="hc-label">LINKEDIN:</span><a href="https://www.linkedin.com/in/wchaves/">linkedin.com/in/wchaves</a></div>
+    </div>
+  </header>
+
+  <!-- ══════════ BODY ══════════ -->
+  <div class="body">
+
+    <!-- ───── LEFT SIDEBAR ───── -->
+    <aside class="sidebar">
+
+      <!-- Photo Block -->
+      <div class="photo-frame">
+        <div class="photo-container">
+          <img src="/cv-photo/profile.jpg" alt="Wellington Chaves" onerror="this.onerror=null; this.src='/cv-photo/profile.svg';">
+        </div>
+      </div>
+
+      <!-- Personal Information (Japanese style table) -->
+      <div>
+        <div class="s-sec-title">
+          <span lang="ja">基本情報</span>
+          <span lang="en">Personal Details</span>
+        </div>
+        <div class="personal-grid">
+          <div class="pg-label">
+            <span lang="ja">就労資格</span>
+            <span lang="en">Work eligibility</span>
+          </div>
+          <div class="pg-value">
+            <span lang="ja">日本での就労制限なし</span>
+            <span lang="en">Authorized to work in Japan without sponsorship</span>
+          </div>
+
+          <!-- Experience -->
+          <div class="pg-label">
+            <span lang="ja">IT経験</span>
+            <span lang="en">IT Exp.</span>
+          </div>
+          <div class="pg-value">
+            <span lang="ja">20年以上</span>
+            <span lang="en">20+ Years</span>
+          </div>
+          
+          <!-- Education -->
+          <div class="pg-label">
+            <span lang="ja">最終学歴</span>
+            <span lang="en">Education</span>
+          </div>
+          <div class="pg-value" style="font-size: 6.8pt; line-height: 1.3;">
+            <span lang="ja">サンパウロ州立大学 コンピュータサイエンス学士</span>
+            <span lang="en">B.Sc. in Computer Science (UNESP)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div>
+        <div class="s-sec-title">
+          <span lang="ja">語学力</span>
+          <span lang="en">Languages</span>
+        </div>
+        
+        <!-- Japanese -->
+        <div class="lang-item">
+          <div class="lang-name-row">
+            <span>Japanese</span>
+            <span class="lang-level-badge">JLPT N2</span>
+          </div>
+
+          <div class="lang-desc">
+            <span lang="ja">ビジネスレベル（円滑な意思疎通、ドキュメンテーション）</span>
+            <span lang="en">Professional communication and documentation</span>
+          </div>
+        </div>
+
+        <!-- English -->
+        <div class="lang-item">
+          <div class="lang-name-row">
+            <span>English</span>
+            <span class="lang-level-badge">Fluent</span>
+          </div>
+
+          <div class="lang-desc">
+            <span lang="ja">流暢（グローバルチームとの業務調整）</span>
+            <span lang="en">Fluent (global stakeholder communication)</span>
+          </div>
+        </div>
+
+        <!-- Portuguese -->
+        <div class="lang-item">
+          <div class="lang-name-row">
+            <span>Portuguese</span>
+            <span class="lang-level-badge">Native</span>
+          </div>
+
+        </div>
+
+        <!-- Spanish -->
+        <div class="lang-item">
+          <div class="lang-name-row">
+            <span>Spanish</span>
+            <span class="lang-level-badge">Conversational</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div>
+        <div class="s-sec-title">
+          <span lang="ja">スキル・専門領域</span>
+          <span lang="en">Skills &amp; Expertise</span>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-label">
+            <span lang="ja">アーキテクチャ</span>
+            <span lang="en">Architecture</span>
+          </div>
+          <span class="skill-pill strong">Enterprise Architecture</span>
+          <span class="skill-pill strong">Solution Architecture</span>
+          <span class="skill-pill">Architecture Governance</span>
+          <span class="skill-pill">IT4IT (The Open Group)</span>
+          <span class="skill-pill">System Design</span>
+          <span class="skill-pill">Distributed Systems</span>
+          <span class="skill-pill">Integration Architecture</span>
+          <span class="skill-pill">API Design / iPaaS</span>
+          <span class="skill-pill">Event-Driven Architecture</span>
+          <span class="skill-pill">Microservices</span>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-label">
+            <span lang="ja">クラウド・プラットフォーム</span>
+            <span lang="en">Cloud &amp; Platform</span>
+          </div>
+          <span class="skill-pill strong">Google Cloud (GCP)</span>
+          <span class="skill-pill strong">Microsoft Azure</span>
+          <span class="skill-pill">AWS</span>
+          <span class="skill-pill">IBM Cloud</span>
+          <span class="skill-pill">Kubernetes · Containers</span>
+          <span class="skill-pill">Cloud-Native Architecture</span>
+          <span class="skill-pill">Hybrid / Multi-Cloud</span>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-label">
+            <span lang="ja">AI・データ活用</span>
+            <span lang="en">AI &amp; Data</span>
+          </div>
+          <span class="skill-pill strong">AI &amp; Generative AI</span>
+          <span class="skill-pill">LLM / RAG Design</span>
+          <span class="skill-pill">AI Governance</span>
+          <span class="skill-pill">Data Architecture</span>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-label">
+            <span lang="ja">セキュリティ・コンプライアンス</span>
+            <span lang="en">Security &amp; Compliance</span>
+          </div>
+          <span class="skill-pill strong">Security Architecture</span>
+          <span class="skill-pill">IAM · Zero Trust</span>
+          <span class="skill-pill">Risk Management</span>
+          <span class="skill-pill">DevSecOps</span>
+          <span class="skill-pill">Security Reviews · Audit Readiness</span>
+          <span class="skill-pill">ISO Audit Support</span>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-label">
+            <span lang="ja">ガバナンス・ツール</span>
+            <span lang="en">Governance &amp; Tools</span>
+          </div>
+          <span class="skill-pill strong">LeanIX</span>
+          <span class="skill-pill">Technical Governance</span>
+          <span class="skill-pill">HLD Documentation</span>
+          <span class="skill-pill">Asset Management</span>
+          <span class="skill-pill">Java · Python · JavaScript</span>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div>
+        <div class="s-sec-title">
+          <span lang="ja">主な資格・認定（取得歴）</span>
+          <span lang="en">Selected Credentials Earned</span>
+        </div>
+        <div class="cert-row"><span class="cert-badge">MS</span>Azure Solutions Architect Expert</div>
+        <div class="cert-row"><span class="cert-badge">GCP</span>Google Professional Cloud Architect</div>
+        <div class="cert-row"><span class="cert-badge">IBM</span>IBM Solution Architect (Cloud Infra)</div>
+        <div class="cert-row"><span class="cert-badge">PM</span>PMP® (Project Management Professional)</div>
+        <div class="cert-row"><span class="cert-badge">OG</span>IT4IT Foundation — The Open Group</div>
+        <div class="cert-row"><span class="cert-badge">IT</span>ITIL® v3 Foundation</div>
+        <div class="cert-row"><span class="cert-badge">LPI</span>LPIC-1 Certified Linux Administrator</div>
+      </div>
+
+    </aside>
+
+    <!-- ───── MAIN CONTENT ───── -->
+    <main class="main">
+
+      <!-- Profile Section -->
+      <section>
+        <h2 class="m-sec-title">
+          <span lang="ja">職務要約</span>
+          <span lang="en">Professional Summary</span>
+        </h2>
+        <!-- Japanese -->
+        <p class="summary-text" lang="ja">IBMからのキンドリル分社時に、経営層と<strong>140以上の人事システム</strong>を対象とする技術ロードマップを策定。日本IBMでは、国内給与業務を支えるSAP HRMSのクラウド基盤と周辺システム連携を設計・実装した。キンドリルでは、新規アプリや主要変更の設計を審査し、AIソリューションのリスク評価も支援。ブラジルと日本でIT経験20年以上。</p>
+        <!-- English -->
+        <p class="summary-text" lang="en">During Kyndryl’s separation from IBM, I worked with executives on a technology roadmap covering <strong>140+ HR systems</strong>. At IBM Japan I designed and implemented cloud and integration architecture for SAP payroll. At Kyndryl I led reviews of new applications and major changes against architecture, security and operational standards, and supported risk reviews for AI solutions. I bring more than 20 years in IT across Brazil and Japan.</p>
+      </section>
+
+      <!-- Professional Experience -->
+      <section>
+        <h2 class="m-sec-title">
+          <span lang="ja">職務経歴</span>
+          <span lang="en">Professional Experience</span>
+        </h2>
+
+        <!-- Kyndryl EA -->
+        <div class="exp-block">
+          <div class="exp-meta">
+            <div class="exp-company">
+              <span lang="ja">キンドリルジャパン株式会社 · 東京</span>
+              <span lang="en">Kyndryl · Tokyo, Japan</span>
+            </div>
+            <div class="exp-period">Sep 2023 – Sep 2026</div>
+          </div>
+          <div class="exp-role-strip">
+            <div class="exp-role">
+              <span lang="ja">エンタープライズ・アーキテクト</span>
+              <span lang="en">Enterprise Architect</span>
+            </div>
+            <div class="exp-dept">CIO Enterprise Architecture</div>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span lang="ja">新規アプリケーションと主要なシステム変更の設計レビュー・承認を主導し、アーキテクチャ、セキュリティ、運用基準への適合性を確認。</span>
+              <span lang="en">Led design reviews and approvals for new applications and major system changes against architecture, security and operational standards.</span>
+            </li>
+            <li>
+              <span lang="ja">API駆動・イベント駆動の設計を採用し、複数の業務領域をつなぐシステム連携アーキテクチャを策定。</span>
+              <span lang="en">Defined integration architecture across business domains using API-driven and event-driven design.</span>
+            </li>
+            <li>
+              <span lang="ja">セキュリティレビュー、ISO・外部監査への対応準備、およびAIソリューションのリスク評価とガバナンスを支援。</span>
+              <span lang="en">Supported security reviews, ISO and external audit readiness, and risk documentation and governance for AI solutions.</span>
+            </li>
+            <li>
+              <span lang="ja">IT4ITを適用してアプリケーションのライフサイクル管理を体系化。LeanIXで資産情報を管理し、ハイレベル設計書に設計判断・リスク・依存関係を記録。</span>
+              <span lang="en">Applied IT4IT to application lifecycle governance. Maintained portfolio records in LeanIX and documented architecture decisions, risks and dependencies in high-level designs.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kyndryl Chief Architect -->
+        <div class="exp-block">
+          <div class="exp-meta">
+            <div class="exp-company">
+              <span lang="ja">キンドリルジャパン株式会社 · 東京</span>
+              <span lang="en">Kyndryl · Tokyo, Japan</span>
+            </div>
+            <div class="exp-period">Nov 2021 – Sep 2023</div>
+          </div>
+          <div class="exp-role-strip">
+            <div class="exp-role">
+              <span lang="ja">HRチーフアーキテクト</span>
+              <span lang="en">HR Chief Architect</span>
+            </div>
+            <div class="exp-dept">CIO Enterprise Applications</div>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span lang="ja">分社後の事業方針に沿って、経営層と<strong>140以上の人事システム</strong>を対象とする技術ロードマップを策定。</span>
+              <span lang="en">Worked directly with executives on a technology roadmap covering <strong>140+ HR systems</strong> during the separation.</span>
+            </li>
+            <li>
+              <span lang="ja">IBMからKyndrylへの分社に伴う大規模HRテクノロジー変革において、ビジネスプロセスの再設計と親会社インフラからのシステム分離を主導。</span>
+              <span lang="en">Orchestrated large-scale HR technology transformation during Kyndryl's spin-off from IBM, redesigning business processes and separating systems from parent company infrastructure.</span>
+            </li>
+            <li>
+              <span lang="ja">Microsoft Azure、GCP、IBM Cloud等の現代的クラウドプラットフォームの採用を推進し、コスト削減と運用効率化を実現。</span>
+              <span lang="en">Drove adoption of modern cloud platforms (Microsoft Azure, GCP, IBM Cloud) for operational excellence and cost reduction.</span>
+            </li>
+            <li>
+              <span lang="ja">IT4ITフレームワークを適用しエンタープライズアーキテクチャ基盤を確立、システムガバナンスと効率性を向上。</span>
+              <span lang="en">Applied IT4IT frameworks to establish enterprise architecture practices, enhancing system governance and efficiency.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- IBM Lead Architect -->
+        <div class="exp-block">
+          <div class="exp-meta">
+            <div class="exp-company">
+              <span lang="ja">日本アイ・ビー・エム株式会社 · 東京</span>
+              <span lang="en">IBM · Tokyo, Japan</span>
+            </div>
+            <div class="exp-period">Nov 2019 – Nov 2021</div>
+          </div>
+          <div class="exp-role-strip">
+            <div class="exp-role">
+              <span lang="ja">リードアーキテクト</span>
+              <span lang="en">Lead Architect</span>
+            </div>
+            <div class="exp-dept">CIO HRIT</div>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span lang="ja">日本向け給与計算変革プロジェクト（SAP HRMS）におけるクラウドアーキテクチャ設計・実装を主導、上流・下流すべての統合を実現。</span>
+              <span lang="en">Designed and implemented cloud architectures for Japan Payroll Transformation on SAP HRMS, integrating all upstream and downstream systems across Japan operations.</span>
+            </li>
+            <li>
+              <span lang="ja">レガシーHRシステム群のクラウド移行により、可用性、スケーラビリティ、コスト効率を大幅に改善。</span>
+              <span lang="en">Migrated legacy HR systems to cloud platforms, improving reliability, scalability, and cost efficiency.</span>
+            </li>
+            <li>
+              <span lang="ja">IT4ITベースのガバナンスフレームワークを導入し、エンタープライズアーキテクチャプロセスの標準化に貢献。</span>
+              <span lang="en">Introduced IT4IT-based governance frameworks to streamline enterprise architecture practices.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- IBM IT Architect -->
+        <div class="exp-block">
+          <div class="exp-meta">
+            <div class="exp-company">
+              <span lang="ja">IBM（グローバル / 米国）</span>
+              <span lang="en">IBM · United States / Global</span>
+            </div>
+            <div class="exp-period">Jan 2016 – Nov 2019</div>
+          </div>
+          <div class="exp-role-strip">
+            <div class="exp-role">
+              <span lang="ja">ITアーキテクト ＆ テクニカルリーダー</span>
+              <span lang="en">IT Architect &amp; Technical Leader</span>
+            </div>
+            <div class="exp-dept">Global HR Systems</div>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span lang="ja">グローバルHRシステムのモダナイゼーションおよび複数リージョンにわたるクラウド移行のテクニカルリーダーを担当。</span>
+              <span lang="en">Technical leader for Global HR systems modernization and cloud migration across multiple regions.</span>
+            </li>
+            <li>
+              <span lang="ja">IBM Watsonを使った<strong>TravelBot</strong>を開発。各国の従業員が出張に関する問い合わせの回答を得られるようにした。</span>
+              <span lang="en">Developed <strong>TravelBot</strong> using IBM Watson to automate answers to employee travel questions worldwide.</span>
+            </li>
+            <li>
+              <span lang="ja">出張・経費およびモビリティツール領域におけるiPaaS採用戦略を立案、経営層の意思決定を支援。</span>
+              <span lang="en">Led iPaaS adoption strategy for Travel &amp; Expenses and Mobility Tools, influencing executive decisions on technology investments.</span>
+            </li>
+            <li>
+              <span lang="ja">米州、欧州、アジア太平洋、日本など、複数地域に分散するエンジニアリングチームを指揮・統括。</span>
+              <span lang="en">Led globally distributed engineering teams across Americas, Europe, Asia-Pacific, and Japan.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- IBM Senior IT Specialist -->
+        <div class="exp-block">
+          <div class="exp-meta">
+            <div class="exp-company">
+              <span lang="ja">IBMブラジル · サンパウロ</span>
+              <span lang="en">IBM · São Paulo, Brazil</span>
+            </div>
+            <div class="exp-period">Jan 2011 – Jan 2016</div>
+          </div>
+          <div class="exp-role-strip">
+            <div class="exp-role">
+              <span lang="ja">シニアITスペシャリスト ＆ テクニカルリーダー</span>
+              <span lang="en">Senior IT Specialist &amp; Technical Leader</span>
+            </div>
+            <div class="exp-dept">WWER Platform</div>
+          </div>
+          <ul class="exp-list">
+            <li>
+              <span lang="ja">93カ国・40言語で展開した基幹経費精算システム「WWER」の技術責任者を担当。</span>
+              <span lang="en">Technical Leader for <strong>WWER (World Wide Expenses Reimbursement)</strong> — a business-critical global platform deployed in <strong>93 countries and 40 languages</strong>.</span>
+            </li>
+            <li>
+              <span lang="ja">WebSphere、AIX (Unix)、DB2 等で構成されたミッションクリティカルな高可用性インフラの安定稼働、主要アップグレード、リリースをリード。</span>
+              <span lang="en">Managed high-availability WebSphere / AIX / DB2 infrastructure; led major system upgrades, releases, and environment changes.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Early Career condensed -->
+        <div class="early-box">
+          <span lang="ja"><strong>初期の経歴 (2001 – 2011):</strong> IBM（Sprint/Nextel, MEDCO, OMIM）、FAPESP 等にて開発リーダー、エンジニア、BIアナリストを歴任。Javaによるシステム開発、データベース構築、データ連携パイプラインの整備、本番障害対応などを行い、現在のアーキテクトスキルの強固な技術基盤を形成しました。</span>
+          <span lang="en"><strong>Early Career (2001 – 2011):</strong> Team Lead, Developer, and BI Analyst roles at IBM (Sprint/Nextel, MEDCO, OMIM), FAPESP, and various technology companies. Foundation in Java development, database engineering, system integration, and infrastructure. Led version control, production support, and data pipeline engineering across Brazil-based teams.</span>
+        </div>
+      </section>
+
+      <!-- Independent project -->
+      <section>
+        <h2 class="m-sec-title">
+          <span lang="ja">個人プロジェクト</span>
+          <span lang="en">Independent Project</span>
+        </h2>
+        <p class="summary-text" lang="ja"><a href="https://examsim.org">ExamSim</a>：日本語能力試験（JLPT）の多言語学習サービスを開発・運営。時間制限付き模試、聴解演習、解答フィードバックを提供。</p>
+        <p class="summary-text" lang="en">Develop and operate <a href="https://examsim.org/en">ExamSim</a>, a multilingual JLPT practice platform with timed tests, listening exercises and answer feedback.</p>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2 class="m-sec-title">
+          <span lang="ja">学歴</span>
+          <span lang="en">Education</span>
+        </h2>
+        <div class="edu-row">
+          <div class="edu-degree">
+            <span lang="ja">コンピュータサイエンス学士</span>
+            <span lang="en">Bachelor of Computer Science</span>
+          </div>
+          <div class="edu-school">
+            <span lang="ja">サンパウロ州立大学（UNESP）· ブラジル</span>
+            <span lang="en">UNESP — Universidade Estadual Paulista · Brazil</span>
+          </div>
+          <div class="edu-year">2003 – 2007</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div>
+      <span lang="ja">ウェリントン・シャベス 職務経歴書</span>
+      <span lang="en">Wellington Chaves — Curriculum Vitae</span>
+    </div>
+    <div>
+      <span lang="ja">2026年11月更新</span>
+      <span lang="en">Updated November 2026</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Floating Controls (Hidden on print) -->
+<div class="controls">
+  <label>
+    <span lang="ja">ズーム</span>
+    <span lang="en">Zoom</span>
+    <span id="zoomVal">100%</span>
+  </label>
+  <input type="range" id="zoomRange" min="50" max="150" value="100">
+  <button id="btnFit">
+    <span lang="ja">画面に合わせる</span>
+    <span lang="en">Fit to Width</span>
+  </button>
+  <button id="btnActual">
+    <span lang="ja">標準サイズ</span>
+    <span lang="en">Actual Size</span>
+  </button>
+  <button id="btnDownloadPdf" style="margin-top: 4px; background: var(--accent2);">
+    <span lang="ja">PDF保存 / 印刷</span>
+    <span lang="en">Print / Save PDF</span>
+  </button>
+</div>
+
+<script>
+  function switchLanguage(lang, updateURL = true) {
+    const english = lang === 'en';
+    document.body.classList.toggle('lang-en', english);
+    document.body.classList.toggle('lang-ja', !english);
+    document.documentElement.lang = english ? 'en' : 'ja';
+    document.title = english ? 'Wellington Chaves | Enterprise Architect' : 'ウェリントン・シャベス | 職務経歴書';
+    for (const code of ['ja', 'en']) {
+      const button = document.getElementById('btn-' + code);
+      button.classList.toggle('active', code === lang);
+      button.setAttribute('aria-pressed', String(code === lang));
+    }
+    if (updateURL) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', english ? 'en' : 'ja');
+      history.replaceState(null, '', url);
+    }
+    fitToWidth();
+  }
+
+  // Zoom and layout logic
+  const page = document.querySelector('.page');
+  const zoomRange = document.getElementById('zoomRange');
+  const zoomVal = document.getElementById('zoomVal');
+  const btnFit = document.getElementById('btnFit');
+  const btnActual = document.getElementById('btnActual');
+  const btnDownloadPdf = document.getElementById('btnDownloadPdf');
+
+  function updateZoom(val) {
+    const scale = val / 100;
+    page.style.transform = `scale(${scale})`;
+    zoomVal.textContent = `${val}%`;
+    zoomRange.value = val;
+    const scaledHeight = page.offsetHeight * scale;
+    document.body.style.height = `${scaledHeight + 40}px`;
+  }
+
+  function fitToWidth() {
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      page.style.transform = 'none';
+      document.body.style.height = '';
+      return;
+    }
+    const padding = 40;
+    const availableWidth = window.innerWidth - padding;
+    const pageWidth = page.offsetWidth;
+    const scale = Math.min(availableWidth / pageWidth, 1.25);
+    updateZoom(Math.round(scale * 100));
+  }
+
+  zoomRange.addEventListener('input', (e) => updateZoom(e.target.value));
+  btnFit.addEventListener('click', fitToWidth);
+  btnActual.addEventListener('click', () => updateZoom(100));
+  btnDownloadPdf.addEventListener('click', () => window.print());
+
+  switchLanguage(new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ja', false);
+  window.addEventListener('load', fitToWidth);
+  window.addEventListener('resize', () => {
+    // Auto fit on window resize for comfort
+    fitToWidth();
+  });
+</script>
+</body>
+</html>
