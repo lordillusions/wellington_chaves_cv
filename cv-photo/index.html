@@ -29,7 +29,7 @@
     background: #e2e8f0;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    word-break: break-all;
+    word-break: normal;
     overflow-wrap: break-word;
     display: flex;
     flex-direction: column;
@@ -38,15 +38,15 @@
   }
 
   /* ─── LANGUAGE TOGGLE VISIBILITY ─── */
-  [lang="ja"] { display: block; }
-  [lang="en"] { display: none; }
+  body [lang="ja"] { display: block; }
+  body [lang="en"] { display: none; }
   
   body.lang-en [lang="ja"] { display: none; }
   body.lang-en [lang="en"] { display: block; }
   
   /* Make inline-elements display properly when switched */
-  span[lang="ja"] { display: inline; }
-  span[lang="en"] { display: none; }
+  body span[lang="ja"] { display: inline; }
+  body span[lang="en"] { display: none; }
   body.lang-en span[lang="ja"] { display: none; }
   body.lang-en span[lang="en"] { display: inline; }
 
@@ -601,13 +601,41 @@
   
   .controls button:hover { opacity: 0.9; }
 
+  .hc-item a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .summary-text { text-align: left; }
+
+  @media screen and (max-width: 640px) {
+    .page { width: 100%; min-height: 0; margin-bottom: 70px; }
+    .header { display: block; padding: 20px; }
+    .header-contact { margin-top: 12px; text-align: left; }
+    .lang-switch-container { justify-content: flex-start; }
+    .lang-switch button { padding: 8px 14px; font-size: 12px; }
+    .body { display: flex; flex-direction: column; }
+    .sidebar { display: contents; }
+    .sidebar > div { padding: 0 20px 22px; }
+    .sidebar > .photo-frame { order: -2; padding: 18px 20px 0; margin: 0; justify-content: flex-start; }
+    .photo-container { width: 86px; height: 109px; }
+    .main { order: -1; padding: 20px; }
+    .summary-text, .exp-list li, .early-box, .edu-row { font-size: 14px; }
+    .exp-company, .m-sec-title { font-size: 16px; }
+    .exp-period, .exp-dept, .edu-school, .edu-year { font-size: 11px; }
+    .exp-meta { flex-wrap: wrap; gap: 2px 12px; }
+    .hc-item { font-size: 12px; }
+    .controls { min-width: 0; padding: 8px; bottom: 12px; right: 12px; }
+    .controls > :not(#btnDownloadPdf) { display: none; }
+  }
+
   @media print {
     * {
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     html { font-size: 9.5pt; }
-    body { background: #fff; }
+    body { background: #fff; height: auto !important; display: block; }
+    .m-sec-title, .exp-role-strip, .exp-meta { break-after: avoid; }
+    .exp-list li { break-inside: avoid; }
+    p { orphans: 2; widows: 2; }
     .page { 
       width: 210mm; 
       min-height: 297mm;
@@ -631,13 +659,13 @@
       <div lang="ja">
         <div class="header-label">職務経歴書</div>
         <div class="name-title">ウェリントン・シャベス</div>
-        <div class="title-desc">エンタープライズ・ソリューション・AIアーキテクト ｜ クラウド・セキュリティ</div>
+        <div class="title-desc">エンタープライズアーキテクト ｜ 技術戦略・システム連携・ガバナンス</div>
       </div>
       <!-- English Title -->
       <div lang="en">
         <div class="header-label">Curriculum Vitae</div>
         <div class="name-title">Wellington Chaves</div>
-        <div class="title-desc">Enterprise, Solution &amp; AI Architect ｜ Cloud &amp; Security</div>
+        <div class="title-desc">Enterprise Architect | Technology Strategy, Integration &amp; Governance</div>
       </div>
     </div>
     
@@ -645,17 +673,17 @@
       <!-- Bilingual Tab Switcher -->
       <div class="lang-switch-container">
         <div class="lang-switch">
-          <button id="btn-ja" class="active" onclick="switchLanguage('ja')">日本語</button>
-          <button id="btn-en" onclick="switchLanguage('en')">English</button>
+          <button type="button" id="btn-ja" aria-pressed="true" class="active" onclick="switchLanguage('ja')">日本語</button>
+          <button type="button" id="btn-en" aria-pressed="false" onclick="switchLanguage('en')">English</button>
         </div>
       </div>
-      <div class="hc-item"><span class="hc-label">TEL:</span>+81 (080) 7512-4244</div>
-      <div class="hc-item"><span class="hc-label">EMAIL:</span>wchaves@gmail.com</div>
+      <div class="hc-item"><span class="hc-label">TEL:</span><a href="tel:+818075124244">+81 80 7512 4244</a></div>
+      <div class="hc-item"><span class="hc-label">EMAIL:</span><a href="mailto:wchaves@gmail.com">wchaves@gmail.com</a></div>
       <div class="hc-item">
-        <span lang="ja"><span class="hc-label">LOCATION:</span>東京都</span>
-        <span lang="en"><span class="hc-label">LOCATION:</span>Tokyo, Japan</span>
+        <span lang="ja"><span class="hc-label">LOCATION:</span>千葉県（首都圏）</span>
+        <span lang="en"><span class="hc-label">LOCATION:</span>Chiba, Japan</span>
       </div>
-      <div class="hc-item"><span class="hc-label">LINKEDIN:</span>linkedin.com/in/wchaves</div>
+      <div class="hc-item"><span class="hc-label">LINKEDIN:</span><a href="https://www.linkedin.com/in/wchaves/">linkedin.com/in/wchaves</a></div>
     </div>
   </header>
 
@@ -679,26 +707,15 @@
           <span lang="en">Personal Details</span>
         </div>
         <div class="personal-grid">
-          <!-- Nationality -->
           <div class="pg-label">
-            <span lang="ja">国籍</span>
-            <span lang="en">Nationality</span>
+            <span lang="ja">就労資格</span>
+            <span lang="en">Work eligibility</span>
           </div>
           <div class="pg-value">
-            <span lang="ja">ブラジル</span>
-            <span lang="en">Brazilian</span>
+            <span lang="ja">日本での就労制限なし</span>
+            <span lang="en">Authorized to work in Japan without sponsorship</span>
           </div>
-          
-          <!-- Visa -->
-          <div class="pg-label">
-            <span lang="ja">在留資格</span>
-            <span lang="en">Visa Status</span>
-          </div>
-          <div class="pg-value">
-            <span lang="ja">就労資格（技術・人文知識・国際業務）</span>
-            <span lang="en">Work Visa (Eng/Humanities/Intl Services)</span>
-          </div>
-          
+
           <!-- Experience -->
           <div class="pg-label">
             <span lang="ja">IT経験</span>
@@ -734,10 +751,10 @@
             <span>Japanese</span>
             <span class="lang-level-badge">JLPT N2</span>
           </div>
-          <div class="lang-bar"><div class="lang-bar-fill" style="width:85%"></div></div>
+
           <div class="lang-desc">
             <span lang="ja">ビジネスレベル（円滑な意思疎通、ドキュメンテーション）</span>
-            <span lang="en">Business Level (Fluent communication &amp; docs)</span>
+            <span lang="en">Professional communication and documentation</span>
           </div>
         </div>
 
@@ -747,10 +764,10 @@
             <span>English</span>
             <span class="lang-level-badge">Fluent</span>
           </div>
-          <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+
           <div class="lang-desc">
-            <span lang="ja">ビジネス・ネイティブレベル（グローバル調整）</span>
-            <span lang="en">Native/Business Level (Global negotiation)</span>
+            <span lang="ja">流暢（グローバルチームとの業務調整）</span>
+            <span lang="en">Fluent (global stakeholder communication)</span>
           </div>
         </div>
 
@@ -760,7 +777,7 @@
             <span>Portuguese</span>
             <span class="lang-level-badge">Native</span>
           </div>
-          <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+
         </div>
 
         <!-- Spanish -->
@@ -769,7 +786,7 @@
             <span>Spanish</span>
             <span class="lang-level-badge">Conversational</span>
           </div>
-          <div class="lang-bar"><div class="lang-bar-fill" style="width:40%"></div></div>
+
         </div>
       </div>
 
@@ -814,13 +831,12 @@
         <div class="skill-category">
           <div class="skill-cat-label">
             <span lang="ja">AI・データ活用</span>
-            <span lang="en">AI &amp; Data Science</span>
+            <span lang="en">AI &amp; Data</span>
           </div>
           <span class="skill-pill strong">AI &amp; Generative AI</span>
-          <span class="skill-pill strong">LLM / RAG Design</span>
+          <span class="skill-pill">LLM / RAG Design</span>
           <span class="skill-pill">AI Governance</span>
           <span class="skill-pill">Data Architecture</span>
-          <span class="skill-pill">MLOps</span>
         </div>
 
         <div class="skill-category">
@@ -832,8 +848,8 @@
           <span class="skill-pill">IAM · Zero Trust</span>
           <span class="skill-pill">Risk Management</span>
           <span class="skill-pill">DevSecOps</span>
-          <span class="skill-pill">Pen Test · SOC · MSAC</span>
-          <span class="skill-pill">ISO · PwC Audit Readiness</span>
+          <span class="skill-pill">Security Reviews · Audit Readiness</span>
+          <span class="skill-pill">ISO Audit Support</span>
         </div>
 
         <div class="skill-category">
@@ -852,8 +868,8 @@
       <!-- Certifications -->
       <div>
         <div class="s-sec-title">
-          <span lang="ja">保有資格・認定</span>
-          <span lang="en">Certifications</span>
+          <span lang="ja">主な資格・認定（取得歴）</span>
+          <span lang="en">Selected Credentials Earned</span>
         </div>
         <div class="cert-row"><span class="cert-badge">MS</span>Azure Solutions Architect Expert</div>
         <div class="cert-row"><span class="cert-badge">GCP</span>Google Professional Cloud Architect</div>
@@ -871,84 +887,26 @@
 
       <!-- Profile Section -->
       <section>
-        <div class="m-sec-title">
+        <h2 class="m-sec-title">
           <span lang="ja">職務要約</span>
           <span lang="en">Professional Summary</span>
-        </div>
+        </h2>
         <!-- Japanese -->
         <p class="summary-text" lang="ja">
-          ITアーキテクチャ分野において<strong>20年以上</strong>の実務経験を有するエンタープライズアーキテクト。大規模グローバル企業における<strong>エンタープライズ・ソリューションアーキテクチャ</strong>の設計・推進、<strong>テクニカルガバナンス</strong>、<strong>AI / クラウド / セキュリティ</strong>領域を中心に幅広い専門性を持つ。複数の変革プロジェクトをリードした実績を持ち、グローバルなステークホルダーとの連携・調整および経営層への技術提言においても豊富な経験を有する。日英二カ国語でのビジネスコミュニケーションが可能（日本語JLPT N2）。
+          ブラジルと日本で<strong>20年以上のIT実務経験</strong>を持つエンタープライズアーキテクト。IBMからの分社時には、経営層と連携し、<strong>140以上の人事システム</strong>を対象とする技術ロードマップを策定。キンドリルでは、新規アプリケーションや主要変更の設計レビューを主導し、アーキテクチャ・セキュリティ・運用基準への適合性を確認。日本IBMでは、国内給与システム刷新におけるSAP HRMSのクラウドとシステム連携の設計を担当。英語・日本語での業務に対応（JLPT N2）。
         </p>
         <!-- English -->
         <p class="summary-text" lang="en">
-          Enterprise Architect with <strong>20+ years</strong> designing and governing large-scale enterprise systems across global organizations. Specialized in **Enterprise &amp; Solution Architecture**, with deep focus on **Technical Governance, AI, Security**, and **Cloud**. Proven track record leading transformation initiatives, defining architecture governance frameworks, and ensuring compliance across complex IT landscapes. Bilingual (English &amp; Japanese — JLPT N2) with extensive experience in multicultural, globally distributed environments.
+          Enterprise architect with <strong>20+ years in IT</strong> across Brazil and Japan. During Kyndryl’s separation from IBM, partnered with executives on a technology roadmap covering <strong>140+ HR systems</strong>. Later led design reviews of new applications and major changes against architecture, security and operational standards. At IBM, designed the cloud and integration architecture for Japan’s SAP payroll transformation. Works in English and Japanese (JLPT N2).
         </p>
-      </section>
-
-      <!-- Core Competencies -->
-      <section>
-        <div class="m-sec-title">
-          <span lang="ja">主な専門領域</span>
-          <span lang="en">Core Competencies</span>
-        </div>
-        <div class="comp-grid">
-          <div class="comp-item">
-            <span lang="ja">エンタープライズ・ソリューションアーキテクチャ</span>
-            <span lang="en">Enterprise &amp; Solution Architecture</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">マルチクラウド設計（Azure, GCP, AWS）</span>
-            <span lang="en">Cloud Architecture (Multi-cloud)</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">アーキテクチャガバナンス ＆ IT4IT</span>
-            <span lang="en">Architecture Governance · IT4IT</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">AI / 生成AIガバナンスと設計</span>
-            <span lang="en">AI / GenAI Governance &amp; Design</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">統合アーキテクチャ・iPaaS・API設計</span>
-            <span lang="en">Integration Architecture · iPaaS · API</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">セキュリティアーキテクチャ ＆ IAM</span>
-            <span lang="en">Security Architecture · IAM</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">テクニカルガバナンス ＆ コンプライアンス</span>
-            <span lang="en">Technical Governance &amp; Compliance</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">リスクマネジメント ＆ 監査対応</span>
-            <span lang="en">Risk Management · Audit Readiness</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">エンタープライズアセット管理 (LeanIX)</span>
-            <span lang="en">Enterprise Asset Management (LeanIX)</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">HLD（高レベル設計書）作成・レビュー</span>
-            <span lang="en">HLD Documentation &amp; Review</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">ステークホルダー・経営陣アライメント</span>
-            <span lang="en">Stakeholder &amp; Executive Alignment</span>
-          </div>
-          <div class="comp-item">
-            <span lang="ja">グローバルクロスファンクショナル統括</span>
-            <span lang="en">Global Cross-Functional Leadership</span>
-          </div>
-        </div>
       </section>
 
       <!-- Professional Experience -->
       <section>
-        <div class="m-sec-title">
+        <h2 class="m-sec-title">
           <span lang="ja">職務経歴</span>
           <span lang="en">Professional Experience</span>
-        </div>
+        </h2>
 
         <!-- Kyndryl EA -->
         <div class="exp-block">
@@ -957,7 +915,7 @@
               <span lang="ja">キンドリルジャパン株式会社 · 東京</span>
               <span lang="en">Kyndryl · Tokyo, Japan</span>
             </div>
-            <div class="exp-period">Sep 2023 – Present</div>
+            <div class="exp-period">Sep 2023 – Sep 2026</div>
           </div>
           <div class="exp-role-strip">
             <div class="exp-role">
@@ -968,76 +926,20 @@
           </div>
           <ul class="exp-list">
             <li>
-              <span lang="ja">API駆動およびイベント駆動設計を用い、エンタープライズ全体の統合アーキテクチャを策定し、複数ビジネスドメイン間の相互運用性を向上。</span>
-              <span lang="en">Defined enterprise-wide integration architecture using API-driven and event-driven design, improving interoperability across multiple business domains.</span>
-            </li>
-          </ul>
-
-          <span class="sub-label">
-            <span lang="ja">テクニカルガバナンス・アーキテクチャ管理</span>
-            <span lang="en">Technical Governance &amp; Architecture Control</span>
-          </span>
-          <ul class="exp-list">
-            <li>
-              <span lang="ja">エンタープライズ全体のテクニカルガバナンスを主導し、新規アプリケーション申請および既存システムへの主要変更をアーキテクチャ、セキュリティ、運用基準の観点から審査・承認。</span>
-              <span lang="en">Led enterprise technical governance, reviewing and approving all new applications and major changes for compliance with architecture, security, and operational standards.</span>
+              <span lang="ja">新規アプリケーションと主要なシステム変更の設計レビュー・承認を主導し、アーキテクチャ、セキュリティ、運用基準への適合性を確認。</span>
+              <span lang="en">Led design reviews and approvals for new applications and major system changes against architecture, security and operational standards.</span>
             </li>
             <li>
-              <span lang="ja">デプロイ前の最終承認ゲートキーパーとして、ステークホルダーとの合意形成とドキュメントの完全性を確保。</span>
-              <span lang="en">Acted as architectural gatekeeper, ensuring stakeholder alignment and completeness before deployment approval.</span>
+              <span lang="ja">API駆動・イベント駆動の設計を採用し、複数の業務領域をつなぐシステム連携アーキテクチャを策定。</span>
+              <span lang="en">Defined integration architecture across business domains using API-driven and event-driven design.</span>
             </li>
             <li>
-              <span lang="ja">IT4IT（The Open Group）フレームワークを適用し、アーキテクチャガバナンスとアプリケーションライフサイクル管理を体系化。</span>
-              <span lang="en">Applied IT4IT (The Open Group) framework to structure architecture governance and application lifecycle management.</span>
-            </li>
-          </ul>
-
-          <span class="sub-label">
-            <span lang="ja">エンタープライズアセット管理・文書化</span>
-            <span lang="en">Enterprise Asset Management &amp; Documentation</span>
-          </span>
-          <ul class="exp-list">
-            <li>
-              <span lang="ja">全ソフトウェアアセットの <strong>LeanIX</strong> への正確な登録、分類、維持管理を統制。</span>
-              <span lang="en">Ensured all software assets are correctly registered, classified, and maintained in <strong>LeanIX</strong> (Enterprise Architecture &amp; Asset Management).</span>
+              <span lang="ja">IT4ITを適用してアプリケーションのライフサイクル管理を体系化。LeanIXで資産情報を管理し、ハイレベル設計書に設計判断・リスク・依存関係を記録。</span>
+              <span lang="en">Applied IT4IT to application lifecycle governance. Maintained portfolio records in LeanIX and documented architecture decisions, risks and dependencies in high-level designs.</span>
             </li>
             <li>
-              <span lang="ja"><strong>ハイレベル設計書（HLD）</strong>の作成と検証を主導し、アーキテクチャ上の決定、リスク、依存関係が全ステークホルダーに明確に定義されていることを担保。</span>
-              <span lang="en">Led creation and validation of <strong>High-Level Design (HLD)</strong> documentation, ensuring architectural decisions, risks, and dependencies are clearly defined for all stakeholders.</span>
-            </li>
-            <li>
-              <span lang="ja">常に最新状態のアーキテクチャドキュメンテーションを維持し、監査対応力と追跡可能なガバナンスを保証。</span>
-              <span lang="en">Maintained up-to-date architecture documentation to ensure audit readiness and traceable governance.</span>
-            </li>
-          </ul>
-
-          <span class="sub-label">
-            <span lang="ja">セキュリティ・リスク・コンプライアンス</span>
-            <span lang="en">Security, Risk &amp; Compliance</span>
-          </span>
-          <ul class="exp-list">
-            <li>
-              <span lang="ja">ペネトレーションテスト、リスクマネジメント、SOC、MSAC、SPIR等のコンプライアンスフレームワーク準拠を各アプリケーションで確保。</span>
-              <span lang="en">Ensured applications meet enterprise security requirements including <strong>Penetration Testing, Risk Management, SOC, MSAC, and SPIR</strong> compliance frameworks.</span>
-            </li>
-            <li>
-              <span lang="ja">ISO認証取得および外部監査（PwC）に向けた監査対応を支援し、Kyndrylの重要認証維持に貢献。</span>
-              <span lang="en">Supported audit readiness for <strong>ISO certifications</strong> and external audits (PwC), enabling Kyndryl to maintain critical certifications.</span>
-            </li>
-            <li>
-              <span lang="ja">ガバナンスプロセス全体においてセキュア・バイ・デザインおよびリスクベース設計原則を適用。</span>
-              <span lang="en">Applied secure-by-design and risk-based architecture principles across governance processes.</span>
-            </li>
-          </ul>
-
-          <span class="sub-label">
-            <span lang="ja">AIガバナンス</span>
-            <span lang="en">AI Governance</span>
-          </span>
-          <ul class="exp-list">
-            <li>
-              <span lang="ja">責任あるAI活用・アーキテクチャ標準・リスク文書化を確保するAIガバナンス活動に参画・貢献。</span>
-              <span lang="en">Contributed to AI governance initiatives, ensuring responsible AI usage, architectural consistency, and risk documentation for AI-based solutions.</span>
+              <span lang="ja">セキュリティレビュー、ISO・外部監査への対応準備、およびAIソリューションのリスク評価とガバナンスを支援。</span>
+              <span lang="en">Supported security reviews, ISO and external audit readiness, and risk documentation and governance for AI solutions.</span>
             </li>
           </ul>
         </div>
@@ -1164,11 +1066,11 @@
           </div>
           <ul class="exp-list">
             <li>
-              <span lang="ja">世界93カ国・40言語で展開し、全社員の85%以上が毎日利用する基幹経費精算システム「WWER」の技術責任者を担当。</span>
-              <span lang="en">Technical Leader for <strong>WWER (World Wide Expenses Reimbursement)</strong> — a business-critical global platform deployed across <strong>93 countries, 40 languages</strong>, serving 85%+ of IBM workforce.</span>
+              <span lang="ja">93カ国・40言語で展開した基幹経費精算システム「WWER」の技術責任者を担当。</span>
+              <span lang="en">Technical Leader for <strong>WWER (World Wide Expenses Reimbursement)</strong> — a business-critical global platform deployed in <strong>93 countries and 40 languages</strong>.</span>
             </li>
             <li>
-              <span lang="ja">WebSphere、AIX (Unix)、DB2 等で構成されたミッションクリティカルな高可用性インフラの安定稼働、主要アップグレード、リリースリリースをリード。</span>
+              <span lang="ja">WebSphere、AIX (Unix)、DB2 等で構成されたミッションクリティカルな高可用性インフラの安定稼働、主要アップグレード、リリースをリード。</span>
               <span lang="en">Managed high-availability WebSphere / AIX / DB2 infrastructure; led major system upgrades, releases, and environment changes.</span>
             </li>
           </ul>
@@ -1181,12 +1083,22 @@
         </div>
       </section>
 
+      <!-- Independent project -->
+      <section>
+        <h2 class="m-sec-title">
+          <span lang="ja">個人プロジェクト</span>
+          <span lang="en">Independent Project</span>
+        </h2>
+        <p class="summary-text" lang="ja"><a href="https://examsim.org/pt-BR">ExamSim</a>：日本語能力試験（JLPT）の多言語学習サービスを開発・運営。時間制限付き模試、聴解演習、解答フィードバックを提供。</p>
+        <p class="summary-text" lang="en">Develop and operate <a href="https://examsim.org/en">ExamSim</a>, a multilingual JLPT practice platform with timed tests, listening exercises and answer feedback.</p>
+      </section>
+
       <!-- Education -->
       <section>
-        <div class="m-sec-title">
+        <h2 class="m-sec-title">
           <span lang="ja">学歴</span>
           <span lang="en">Education</span>
-        </div>
+        </h2>
         <div class="edu-row">
           <div class="edu-degree">
             <span lang="ja">コンピュータサイエンス学士</span>
@@ -1210,8 +1122,8 @@
       <span lang="en">Wellington Chaves — Curriculum Vitae</span>
     </div>
     <div>
-      <span lang="ja">2025年作成</span>
-      <span lang="en">Created in 2025</span>
+      <span lang="ja">2026年11月更新</span>
+      <span lang="en">Updated November 2026</span>
     </div>
   </footer>
 
@@ -1240,24 +1152,23 @@
 </div>
 
 <script>
-  // Language switching logic
-  function switchLanguage(lang) {
-    const body = document.body;
-    const btnJa = document.getElementById('btn-ja');
-    const btnEn = document.getElementById('btn-en');
-    
-    if (lang === 'ja') {
-      body.className = 'lang-ja';
-      btnJa.className = 'active';
-      btnEn.className = '';
-    } else {
-      body.className = 'lang-en';
-      btnJa.className = '';
-      btnEn.className = 'active';
+  function switchLanguage(lang, updateURL = true) {
+    const english = lang === 'en';
+    document.body.classList.toggle('lang-en', english);
+    document.body.classList.toggle('lang-ja', !english);
+    document.documentElement.lang = english ? 'en' : 'ja';
+    document.title = english ? 'Wellington Chaves | Enterprise Architect' : 'ウェリントン・シャベス | 職務経歴書';
+    for (const code of ['ja', 'en']) {
+      const button = document.getElementById('btn-' + code);
+      button.classList.toggle('active', code === lang);
+      button.setAttribute('aria-pressed', String(code === lang));
     }
-    
-    // Recalculate zoom fitting after text wraps might change height
-    setTimeout(fitToWidth, 100);
+    if (updateURL) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', english ? 'en' : 'ja');
+      history.replaceState(null, '', url);
+    }
+    fitToWidth();
   }
 
   // Zoom and layout logic
@@ -1278,6 +1189,11 @@
   }
 
   function fitToWidth() {
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      page.style.transform = 'none';
+      document.body.style.height = '';
+      return;
+    }
     const padding = 40;
     const availableWidth = window.innerWidth - padding;
     const pageWidth = page.offsetWidth;
@@ -1290,6 +1206,7 @@
   btnActual.addEventListener('click', () => updateZoom(100));
   btnDownloadPdf.addEventListener('click', () => window.print());
 
+  switchLanguage(new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ja', false);
   window.addEventListener('load', fitToWidth);
   window.addEventListener('resize', () => {
     // Auto fit on window resize for comfort
